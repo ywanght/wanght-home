@@ -4,14 +4,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="wanght.cc 个人入口导航：骑行足迹、骑行数据、地图与轨迹工具及常用应用。">
     <title>wanght.cc · 入口导航</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚴%3C/text%3E%3C/svg%3E">
     <style>
         :root {
             --bg: #f7f8fa;
-            --surface: #fff;
+            --surface: #ffffff;
+            --title: #111111;
+            --heading: #222222;
             --text: #1a1a1a;
-            --muted: #888;
+            --sub: #5f6672;
+            --muted: #888888;
+            --soft: #a0a4ab;
             --line: #e8eaee;
+            --border: #eef0f3;
+            --border-strong: #e3e6ea;
+            --border-hover: #d8dce3;
+            --pill-bg: #f3f5f7;
+            --badge-bg: #eef0f3;
+            --badge-text: #7a818c;
+            --focus-ring: rgba(76, 139, 245, 0.16);
+            --focus-border: #b3c7eb;
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+            --shadow-hover: 0 8px 22px rgba(0, 0, 0, 0.08);
             --atlas: #FC5200;
             --atlas-bg: #FFF0E8;
             --data: #00838F;
@@ -20,8 +37,38 @@
             --tools-bg: #E8F1FD;
             --apps: #7B1FA2;
             --apps-bg: #F5EAF9;
-            --svc: #6B7280;
-            --svc-bg: #F1F3F5;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #111317;
+                --surface: #1a1d24;
+                --title: #f3f4f6;
+                --heading: #e5e7eb;
+                --text: #e5e7eb;
+                --sub: #9ca3af;
+                --muted: #9ca3af;
+                --soft: #6b7280;
+                --line: #272b35;
+                --border: #252932;
+                --border-strong: #2e3340;
+                --border-hover: #3e4556;
+                --pill-bg: #232732;
+                --badge-bg: #232732;
+                --badge-text: #9ca3af;
+                --focus-ring: rgba(96, 165, 250, 0.22);
+                --focus-border: #60a5fa;
+                --shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+                --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.42);
+                --atlas: #ff7838;
+                --atlas-bg: rgba(252, 82, 0, 0.16);
+                --data: #26c6da;
+                --data-bg: rgba(0, 131, 143, 0.22);
+                --tools: #60a5fa;
+                --tools-bg: rgba(21, 101, 192, 0.22);
+                --apps: #c084fc;
+                --apps-bg: rgba(123, 31, 162, 0.22);
+            }
         }
 
         * {
@@ -54,31 +101,35 @@
             font-size: 1.9rem;
             font-weight: 700;
             letter-spacing: -0.6px;
-            color: #111;
+            color: var(--title);
         }
 
         .header p {
             margin-top: 8px;
             font-size: 0.9rem;
-            color: #7a818c;
+            color: var(--sub);
         }
 
         .header .count {
             display: inline-block;
             margin-left: 8px;
             padding: 2px 9px;
-            background: #eef0f3;
+            background: var(--badge-bg);
             border-radius: 20px;
             font-size: 0.72rem;
-            color: #8a9099;
+            color: var(--badge-text);
             vertical-align: 1px;
+        }
+
+        .main {
+            width: 100%;
+            max-width: 880px;
         }
 
         .toolbar,
         .group,
         .empty {
             width: 100%;
-            max-width: 880px;
         }
 
         .search {
@@ -88,15 +139,15 @@
             height: 46px;
             padding: 0 14px;
             background: var(--surface);
-            border: 1px solid #e3e6ea;
+            border: 1px solid var(--border-strong);
             border-radius: 12px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+            box-shadow: var(--shadow);
             transition: border-color 0.15s, box-shadow 0.15s;
         }
 
         .search:focus-within {
-            border-color: #c2d0e6;
-            box-shadow: 0 0 0 3px rgba(76, 139, 245, 0.12);
+            border-color: var(--focus-border);
+            box-shadow: 0 0 0 3px var(--focus-ring);
         }
 
         .search-icon {
@@ -117,15 +168,15 @@
         }
 
         .search input::placeholder {
-            color: #a8adb5;
+            color: var(--soft);
         }
 
         .search kbd {
             font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
             font-size: 0.7rem;
-            color: #9aa0a6;
-            background: #f3f5f7;
-            border: 1px solid #e8eaee;
+            color: var(--muted);
+            background: var(--pill-bg);
+            border: 1px solid var(--line);
             border-radius: 5px;
             padding: 2px 7px;
         }
@@ -141,9 +192,9 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            border: 1px solid #e5e8ec;
+            border: 1px solid var(--border-strong);
             background: var(--surface);
-            color: #5f6672;
+            color: var(--sub);
             border-radius: 999px;
             padding: 6px 12px;
             font-family: inherit;
@@ -153,29 +204,35 @@
         }
 
         .chip:hover {
-            border-color: #c9d0da;
-            color: #222;
+            border-color: var(--border-hover);
+            color: var(--title);
         }
 
         .chip.active {
-            background: var(--chip-c, #1a1a1a);
-            border-color: var(--chip-c, #1a1a1a);
+            background: var(--chip-c, var(--title));
+            border-color: var(--chip-c, var(--title));
             color: #fff;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .chip.active[data-filter="all"] {
+                color: #111317;
+            }
         }
 
         .chip span {
             font-size: 0.7rem;
-            opacity: 0.7;
+            opacity: 0.75;
         }
 
         .hint {
             margin-top: 12px;
             font-size: 0.74rem;
-            color: #a8adb5;
+            color: var(--soft);
         }
 
         .hint b {
-            color: #7a818c;
+            color: var(--sub);
             font-weight: 600;
         }
 
@@ -203,11 +260,6 @@
             --cb: var(--apps-bg);
         }
 
-        .group[data-group="svc"] {
-            --c: var(--svc);
-            --cb: var(--svc-bg);
-        }
-
         .group-head {
             display: flex;
             align-items: center;
@@ -226,7 +278,7 @@
         .group-head h2 {
             font-size: 0.95rem;
             font-weight: 700;
-            color: #222;
+            color: var(--heading);
             letter-spacing: -0.2px;
             white-space: nowrap;
         }
@@ -242,7 +294,7 @@
 
         .group-note {
             font-size: 0.77rem;
-            color: #a0a4ab;
+            color: var(--soft);
             white-space: nowrap;
         }
 
@@ -259,11 +311,6 @@
             width: 100%;
         }
 
-        .grid-svc {
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 10px;
-        }
-
         .card {
             display: flex;
             align-items: center;
@@ -271,18 +318,18 @@
             min-width: 0;
             padding: 16px 18px;
             background: var(--surface);
-            border: 1px solid #eef0f3;
+            border: 1px solid var(--border);
             border-radius: 14px;
             text-decoration: none;
             color: inherit;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+            box-shadow: var(--shadow);
             transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
         }
 
         .card:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
-            border-color: #e0e3e8;
+            box-shadow: var(--shadow-hover);
+            border-color: var(--border-hover);
         }
 
         .card:active {
@@ -333,8 +380,8 @@
             flex-shrink: 0;
             font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
             font-size: 0.68rem;
-            color: #9aa0a6;
-            background: #f3f5f7;
+            color: var(--muted);
+            background: var(--pill-bg);
             border-radius: 6px;
             padding: 2px 6px;
         }
@@ -380,40 +427,16 @@
             padding: 2px 7px;
         }
 
-        .card-svc {
-            padding: 12px 14px;
-            gap: 10px;
-            background: #fafbfc;
-            border-color: #eceef1;
-            box-shadow: none;
-        }
-
-        .card-svc .card-icon {
-            width: 34px;
-            height: 34px;
-            border-radius: 9px;
-            font-size: 1rem;
-        }
-
-        .card-svc .card-body h3 {
-            font-size: 0.85rem;
-            margin-bottom: 2px;
-        }
-
-        .card-svc .card-body p {
-            font-size: 0.72rem;
-        }
-
         .empty {
             text-align: center;
             padding: 50px 20px;
-            color: #a0a4ab;
+            color: var(--soft);
             font-size: 0.86rem;
         }
 
         .empty strong {
             display: block;
-            color: #5f6672;
+            color: var(--sub);
             font-size: 1rem;
             margin-bottom: 6px;
         }
@@ -421,8 +444,15 @@
         .footer {
             margin-top: 52px;
             font-size: 0.75rem;
-            color: #b4b8bf;
+            color: var(--soft);
             text-align: center;
+        }
+
+        @media (hover: none), (max-width: 640px) {
+            .search kbd,
+            .hint-kbd {
+                display: none;
+            }
         }
 
         @media (max-width: 640px) {
@@ -434,8 +464,7 @@
                 font-size: 1.6rem;
             }
 
-            .grid,
-            .grid-svc {
+            .grid {
                 grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
                 gap: 10px;
             }
@@ -481,256 +510,208 @@
 </head>
 
 <body>
-    <div class="header">
+    <header class="header">
         <h1>wanght.cc</h1>
-        <p>骑行 · 地图 · 工具 · 服务<span class="count">19 个入口</span></p>
-    </div>
+        <p>骑行 · 地图 · 工具 · 应用<span class="count" id="totalCount">15 个入口</span></p>
+    </header>
 
-    <div class="toolbar">
-        <div class="search">
-            <span class="search-icon">🔍</span>
-            <input id="q" type="search" autocomplete="off" spellcheck="false"
-                   placeholder="搜索名称、平台或功能，例如 猴哥 / 顽鹿 / 合并"
-                   aria-label="搜索入口">
-            <kbd>/</kbd>
+    <main class="main">
+        <div class="toolbar">
+            <div class="search">
+                <span class="search-icon" aria-hidden="true">🔍</span>
+                <input id="q" type="search" autocomplete="off" spellcheck="false"
+                       placeholder="搜索名称、平台或功能，支持空格分词，例如 骑行 地图 / 猴哥 / 顽鹿"
+                       aria-label="搜索入口">
+                <kbd>/</kbd>
+            </div>
+            <div class="chips" role="group" aria-label="按分类筛选">
+                <button type="button" class="chip active" data-filter="all">全部 <span>15</span></button>
+                <button type="button" class="chip" data-filter="atlas" style="--chip-c:var(--atlas)">骑行足迹 <span>3</span></button>
+                <button type="button" class="chip" data-filter="data" style="--chip-c:var(--data)">骑行数据 <span>3</span></button>
+                <button type="button" class="chip" data-filter="tools" style="--chip-c:var(--tools)">地图工具 <span>6</span></button>
+                <button type="button" class="chip" data-filter="apps" style="--chip-c:var(--apps)">其他应用 <span>3</span></button>
+            </div>
+            <div class="hint">
+                显示 <b id="resultCount">15</b> 个入口<span class="hint-kbd"> · 按 <b>/</b> 聚焦搜索 · <b>Enter</b> 打开第一条 · <b>Esc</b> 清除</span>
+            </div>
         </div>
-        <div class="chips" role="group" aria-label="按分类筛选">
-            <button type="button" class="chip active" data-filter="all">全部 <span>20</span></button>
-            <button type="button" class="chip" data-filter="atlas" style="--chip-c:#FC5200">骑行足迹 <span>3</span></button>
-            <button type="button" class="chip" data-filter="data" style="--chip-c:#00838F">骑行数据 <span>3</span></button>
-            <button type="button" class="chip" data-filter="tools" style="--chip-c:#1565C0">地图工具 <span>6</span></button>
-            <button type="button" class="chip" data-filter="apps" style="--chip-c:#7B1FA2">其他应用 <span>3</span></button>
-            <button type="button" class="chip" data-filter="svc" style="--chip-c:#6B7280">服务接口 <span>5</span></button>
-        </div>
-        <div class="hint">显示 <b id="resultCount">20</b> 个入口 · 按 <b>/</b> 聚焦搜索 · <b>Enter</b> 打开第一条 · <b>Esc</b> 清除</div>
-    </div>
 
-    <section class="group" data-group="atlas">
-        <div class="group-head">
-            <span class="group-dot"></span>
-            <h2>骑行足迹</h2>
-            <span class="group-count">3</span>
-            <span class="group-note">同一个应用 · 三个人的轨迹地图</span>
-            <span class="group-line"></span>
-        </div>
-        <div class="grid">
-            <a href="https://ride.wanght.cc" class="card" data-group="atlas" data-kw="ride atlas 轨迹 地图 我的 主页">
-                <div class="card-icon">🚴</div>
-                <div class="card-body">
-                    <div class="card-top"><h3>我的骑行足迹</h3><span class="card-domain">ride</span></div>
-                    <p>我的骑行轨迹地图</p>
-                </div>
-            </a>
-
-            <a href="https://hg.wanght.cc" class="card" data-group="atlas" data-kw="猴哥 houge monkey 轨迹 地图 骑行足迹">
-                <div class="card-icon">🚴</div>
-                <div class="card-body">
-                    <div class="card-top"><h3>猴哥骑行足迹</h3><span class="card-domain">hg</span></div>
-                    <p>猴哥的骑行轨迹地图</p>
-                </div>
-            </a>
-
-            <a href="https://kk.wanght.cc" class="card" data-group="atlas" data-kw="空空 kongkong 轨迹 地图 骑行足迹">
-                <div class="card-icon">🚴</div>
-                <div class="card-body">
-                    <div class="card-top"><h3>空空骑行足迹</h3><span class="card-domain">kk</span></div>
-                    <p>空空的骑行轨迹地图</p>
-                </div>
-            </a>
-        </div>
-    </section>
-
-    <section class="group" data-group="data">
-        <div class="group-head">
-            <span class="group-dot"></span>
-            <h2>骑行数据</h2>
-            <span class="group-count">3</span>
-            <span class="group-note">分析、画像与统计</span>
-            <span class="group-line"></span>
-        </div>
-        <div class="grid">
-            <a href="https://track.wanght.cc/" class="card" data-group="data" data-kw="track 轨迹 分段 对比 分析 骑行数据">
-                <div class="card-icon">🔍</div>
-                <div class="card-body">
-                    <div class="card-top"><h3>轨迹分段与对比</h3><span class="card-domain">track</span></div>
-                    <p>轨迹分段与对比分析器</p>
-                </div>
-            </a>
-
-            <a href="https://cycling.wanght.cc/" class="card" data-group="data" data-kw="cycling 昆明 骑行者 画像 数据 可视化 行者 xingzhe">
-                <div class="card-icon">🏙️</div>
-                <div class="card-body">
-                    <div class="card-top"><h3>昆明骑行者画像</h3><span class="card-domain">cycling</span></div>
-                    <p>基于行者平台的骑行画像</p>
-                </div>
-            </a>
-
-            <a href="https://stats.wanght.cc" class="card" data-group="data" data-kw="stats garmin dashboard 运动日志 统计 数据">
-                <div class="card-icon">📊</div>
-                <div class="card-body">
-                    <div class="card-top"><h3>骑行运动日志</h3><span class="card-domain">stats</span></div>
-                    <p>Garmin Dashboard 数据统计</p>
-                </div>
-            </a>
-        </div>
-    </section>
-
-    <section class="group" data-group="tools">
-        <div class="group-head">
-            <span class="group-dot"></span>
-            <h2>地图与轨迹工具</h2>
-            <span class="group-count">6</span>
-            <span class="group-note">制作、转换、下载与合并</span>
-            <span class="group-line"></span>
-        </div>
-        <div class="grid">
-            <a href="https://gpx.wanght.cc/" class="card card-featured" data-group="tools"
-               data-kw="gpx 户外 路书 活动 骑行 igpsport igps 行者 xingzhe imxingzhe 顽鹿 onelap wanlu 两步路 2bulu bulu 下载 导出 fit 转换 轨迹合并 merge gpx kml segment">
-                <div class="card-icon">⬇️</div>
-                <div class="card-body">
-                    <div class="card-top"><h3>户外路书 / 活动下载</h3><span class="card-domain">gpx</span></div>
-                    <p>下载户外（以骑行为主）活动与路书：iGPSPORT · 行者 · 顽鹿运动 · 两步路，支持 GPX / FIT 导出</p>
-                    <div class="card-tags">
-                        <span>活动记录</span><span>路书</span><span>FIT → GPX</span><span>轨迹合并 GPX/KML</span>
+        <section class="group" data-group="atlas">
+            <div class="group-head">
+                <span class="group-dot"></span>
+                <h2>骑行足迹</h2>
+                <span class="group-count">3</span>
+                <span class="group-note">同一个应用 · 三个人的轨迹地图</span>
+                <span class="group-line"></span>
+            </div>
+            <div class="grid">
+                <a href="https://ride.wanght.cc" class="card" data-group="atlas" data-kw="ride atlas 轨迹 地图 我的 主页">
+                    <div class="card-icon">🚴</div>
+                    <div class="card-body">
+                        <div class="card-top"><h3>我的骑行足迹</h3><span class="card-domain">ride</span></div>
+                        <p>我的骑行轨迹地图</p>
                     </div>
-                </div>
-            </a>
+                </a>
 
-            <a href="https://fit.wanght.cc/" class="card" data-group="tools"
-               data-kw="fit gpx 转 转换 行者 garmin 码表 本地 浏览器 离线 不上传 文件 gpx2fit">
-                <div class="card-icon">🔄</div>
-                <div class="card-body">
-                    <div class="card-top"><h3>GPX 转 FIT</h3><span class="card-domain">fit</span></div>
-                    <p>浏览器内本地转换 · 轨迹不上传，生成行者 / Garmin 可用的 FIT</p>
-                </div>
-            </a>
+                <a href="https://hg.wanght.cc" class="card" data-group="atlas" data-kw="猴哥 houge monkey 轨迹 地图 骑行足迹">
+                    <div class="card-icon">🚴</div>
+                    <div class="card-body">
+                        <div class="card-top"><h3>猴哥骑行足迹</h3><span class="card-domain">hg</span></div>
+                        <p>猴哥的骑行轨迹地图</p>
+                    </div>
+                </a>
 
-            <a href="https://art.wanght.cc" class="card" data-group="tools" data-kw="art gps 艺术 图片 轨迹 生成 gpsart">
-                <div class="card-icon">🎨</div>
-                <div class="card-body">
-                    <div class="card-top"><h3>GPS Art</h3><span class="card-domain">art</span></div>
-                    <p>图片转骑行轨迹艺术</p>
-                </div>
-            </a>
+                <a href="https://kk.wanght.cc" class="card" data-group="atlas" data-kw="空空 kongkong 轨迹 地图 骑行足迹">
+                    <div class="card-icon">🚴</div>
+                    <div class="card-body">
+                        <div class="card-top"><h3>空空骑行足迹</h3><span class="card-domain">kk</span></div>
+                        <p>空空的骑行轨迹地图</p>
+                    </div>
+                </a>
+            </div>
+        </section>
 
-            <a href="https://poi.wanght.cc" class="card" data-group="tools" data-kw="poi garmin 兴趣点 发送 坐标 苹果地图">
-                <div class="card-icon">📍</div>
-                <div class="card-body">
-                    <div class="card-top"><h3>POI 工具</h3><span class="card-domain">poi</span></div>
-                    <p>苹果地图链接推送到 Garmin</p>
-                </div>
-            </a>
+        <section class="group" data-group="data">
+            <div class="group-head">
+                <span class="group-dot"></span>
+                <h2>骑行数据</h2>
+                <span class="group-count">3</span>
+                <span class="group-note">分析、画像与统计</span>
+                <span class="group-line"></span>
+            </div>
+            <div class="grid">
+                <a href="https://track.wanght.cc/" class="card" data-group="data" data-kw="track 轨迹 分段 对比 分析 骑行数据">
+                    <div class="card-icon">🔍</div>
+                    <div class="card-body">
+                        <div class="card-top"><h3>轨迹分段与对比</h3><span class="card-domain">track</span></div>
+                        <p>轨迹分段与对比分析器</p>
+                    </div>
+                </a>
 
-            <a href="https://bmap.wanght.cc" class="card" data-group="tools" data-kw="bmap 百度 地图 坐标 wgs84 转换 提取 链接">
-                <div class="card-icon">🧭</div>
-                <div class="card-body">
-                    <div class="card-top"><h3>百度地图坐标转换</h3><span class="card-domain">bmap</span></div>
-                    <p>百度链接转 WGS84 坐标</p>
-                </div>
-            </a>
+                <a href="https://cycling.wanght.cc/" class="card" data-group="data" data-kw="cycling 昆明 骑行者 画像 数据 可视化 行者 xingzhe">
+                    <div class="card-icon">🏙️</div>
+                    <div class="card-body">
+                        <div class="card-top"><h3>昆明骑行者画像</h3><span class="card-domain">cycling</span></div>
+                        <p>基于行者平台的骑行画像</p>
+                    </div>
+                </a>
 
-            <a href="https://download.wanght.cc" class="card" data-group="tools" data-kw="download garmin 离线 地图 文件 下载">
-                <div class="card-icon">🗺️</div>
-                <div class="card-body">
-                    <div class="card-top"><h3>地图下载</h3><span class="card-domain">download</span></div>
-                    <p>Garmin 离线地图文件</p>
-                </div>
-            </a>
+                <a href="https://stats.wanght.cc" class="card" data-group="data" data-kw="stats garmin dashboard 运动日志 统计 数据">
+                    <div class="card-icon">📊</div>
+                    <div class="card-body">
+                        <div class="card-top"><h3>骑行运动日志</h3><span class="card-domain">stats</span></div>
+                        <p>Garmin Dashboard 数据统计</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <section class="group" data-group="tools">
+            <div class="group-head">
+                <span class="group-dot"></span>
+                <h2>地图与轨迹工具</h2>
+                <span class="group-count">6</span>
+                <span class="group-note">制作、转换、下载与合并</span>
+                <span class="group-line"></span>
+            </div>
+            <div class="grid">
+                <a href="https://gpx.wanght.cc/" class="card card-featured" data-group="tools"
+                   data-kw="gpx 户外 路书 活动 骑行 igpsport igps 行者 xingzhe imxingzhe 顽鹿 onelap wanlu 两步路 2bulu bulu 下载 导出 fit 转换 轨迹合并 merge gpx kml segment">
+                    <div class="card-icon">⬇️</div>
+                    <div class="card-body">
+                        <div class="card-top"><h3>户外路书 / 活动下载</h3><span class="card-domain">gpx</span></div>
+                        <p>下载户外（以骑行为主）活动与路书：iGPSPORT · 行者 · 顽鹿运动 · 两步路，支持 GPX / FIT 导出</p>
+                        <div class="card-tags">
+                            <span>活动记录</span><span>路书</span><span>FIT → GPX</span><span>轨迹合并 GPX/KML</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="https://fit.wanght.cc/" class="card" data-group="tools"
+                   data-kw="fit gpx 转 转换 行者 garmin 码表 本地 浏览器 离线 不上传 文件 gpx2fit">
+                    <div class="card-icon">🔄</div>
+                    <div class="card-body">
+                        <div class="card-top"><h3>GPX 转 FIT</h3><span class="card-domain">fit</span></div>
+                        <p>浏览器内本地转换 · 轨迹不上传，生成行者 / Garmin 可用的 FIT</p>
+                    </div>
+                </a>
+
+                <a href="https://art.wanght.cc" class="card" data-group="tools" data-kw="art gps 艺术 图片 轨迹 生成 gpsart">
+                    <div class="card-icon">🎨</div>
+                    <div class="card-body">
+                        <div class="card-top"><h3>GPS Art</h3><span class="card-domain">art</span></div>
+                        <p>图片转骑行轨迹艺术</p>
+                    </div>
+                </a>
+
+                <a href="https://poi.wanght.cc" class="card" data-group="tools" data-kw="poi garmin 兴趣点 发送 坐标 苹果地图">
+                    <div class="card-icon">📍</div>
+                    <div class="card-body">
+                        <div class="card-top"><h3>POI 工具</h3><span class="card-domain">poi</span></div>
+                        <p>苹果地图链接推送到 Garmin</p>
+                    </div>
+                </a>
+
+                <a href="https://bmap.wanght.cc" class="card" data-group="tools" data-kw="bmap 百度 地图 坐标 wgs84 转换 提取 链接">
+                    <div class="card-icon">🧭</div>
+                    <div class="card-body">
+                        <div class="card-top"><h3>百度地图坐标转换</h3><span class="card-domain">bmap</span></div>
+                        <p>百度链接转 WGS84 坐标</p>
+                    </div>
+                </a>
+
+                <a href="https://download.wanght.cc" class="card" data-group="tools" data-kw="download garmin 离线 地图 文件 下载">
+                    <div class="card-icon">🗺️</div>
+                    <div class="card-body">
+                        <div class="card-top"><h3>地图下载</h3><span class="card-domain">download</span></div>
+                        <p>Garmin 离线地图文件</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <section class="group" data-group="apps">
+            <div class="group-head">
+                <span class="group-dot"></span>
+                <h2>其他应用</h2>
+                <span class="group-count">3</span>
+                <span class="group-note">股票 · 密码库 · 队友位置</span>
+                <span class="group-line"></span>
+            </div>
+            <div class="grid">
+                <a href="https://stock.wanght.cc" class="card" data-group="apps" data-kw="stock 股票 行情 数据 需认证">
+                    <div class="card-icon">📈</div>
+                    <div class="card-body">
+                        <div class="card-top"><h3>股票数据</h3><span class="card-domain">stock</span></div>
+                        <p>股票数据工具 · 需认证</p>
+                    </div>
+                </a>
+
+                <a href="https://vault.wanght.cc" class="card" data-group="apps" data-kw="vault vaultwarden bitwarden 密码 密码库">
+                    <div class="card-icon">🔐</div>
+                    <div class="card-body">
+                        <div class="card-top"><h3>Vaultwarden</h3><span class="card-domain">vault</span></div>
+                        <p>个人密码库</p>
+                    </div>
+                </a>
+
+                <a href="https://live.wanght.cc" class="card" data-group="apps" data-kw="live 队友 实时 位置 轨迹 地图 共享 骑行 livetrack">
+                    <div class="card-icon">👥</div>
+                    <div class="card-body">
+                        <div class="card-top"><h3>实时队友位置</h3><span class="card-domain">live</span></div>
+                        <p>骑行队友实时位置 · 地图共享</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <div class="empty" id="empty" hidden>
+            <strong>没有找到匹配的入口</strong>
+            换个关键词，或点「全部」重置筛选
         </div>
-    </section>
+    </main>
 
-    <section class="group" data-group="apps">
-        <div class="group-head">
-            <span class="group-dot"></span>
-            <h2>其他应用</h2>
-            <span class="group-count">3</span>
-            <span class="group-note">股票 · 密码库 · 队友位置</span>
-            <span class="group-line"></span>
-        </div>
-        <div class="grid">
-            <a href="https://stock.wanght.cc" class="card" data-group="apps" data-kw="stock 股票 行情 数据 需认证">
-                <div class="card-icon">📈</div>
-                <div class="card-body">
-                    <div class="card-top"><h3>股票数据</h3><span class="card-domain">stock</span></div>
-                    <p>股票数据工具 · 需认证</p>
-                </div>
-            </a>
-
-            <a href="https://vault.wanght.cc" class="card" data-group="apps" data-kw="vault vaultwarden bitwarden 密码 密码库">
-                <div class="card-icon">🔐</div>
-                <div class="card-body">
-                    <div class="card-top"><h3>Vaultwarden</h3><span class="card-domain">vault</span></div>
-                    <p>个人密码库</p>
-                </div>
-            </a>
-
-            <a href="https://live.wanght.cc" class="card" data-group="apps" data-kw="live 队友 实时 位置 轨迹 地图 共享 骑行 livetrack">
-                <div class="card-icon">👥</div>
-                <div class="card-body">
-                    <div class="card-top"><h3>实时队友位置</h3><span class="card-domain">live</span></div>
-                    <p>骑行队友实时位置 · 地图共享</p>
-                </div>
-            </a>
-        </div>
-    </section>
-
-    <section class="group" data-group="svc">
-        <div class="group-head">
-            <span class="group-dot"></span>
-            <h2>服务接口</h2>
-            <span class="group-count">5</span>
-            <span class="group-note">后端服务 · 通常没有网页界面</span>
-            <span class="group-line"></span>
-        </div>
-        <div class="grid grid-svc">
-            <a href="https://api.wanght.cc" class="card card-svc" data-group="svc" data-kw="api 接口 后端 caddy 5000">
-                <div class="card-icon">🔌</div>
-                <div class="card-body">
-                    <h3>API</h3>
-                    <p>后端接口 · 无网页</p>
-                </div>
-            </a>
-
-            <a href="https://sync.wanght.cc" class="card card-svc" data-group="svc" data-kw="sync 同步 数据 caddy 3000">
-                <div class="card-icon">🔄</div>
-                <div class="card-body">
-                    <h3>Sync</h3>
-                    <p>数据同步 · 无网页</p>
-                </div>
-            </a>
-
-            <a href="https://trigger.wanght.cc" class="card card-svc" data-group="svc" data-kw="trigger 触发 任务 caddy 8080">
-                <div class="card-icon">⚡</div>
-                <div class="card-body">
-                    <h3>Trigger</h3>
-                    <p>任务触发 · 无网页</p>
-                </div>
-            </a>
-
-            <a href="https://webhook.wanght.cc" class="card card-svc" data-group="svc" data-kw="webhook 回调 hook 行者 xingzhe 9000">
-                <div class="card-icon">🪝</div>
-                <div class="card-body">
-                    <h3>Webhook</h3>
-                    <p>回调接收 · 无网页</p>
-                </div>
-            </a>
-
-            <a href="https://proxy.wanght.cc" class="card card-svc" data-group="svc" data-kw="proxy gost 代理 socks5 vpn 1080">
-                <div class="card-icon">🛡️</div>
-                <div class="card-body">
-                    <h3>Proxy</h3>
-                    <p>gost 代理 · 非网页</p>
-                </div>
-            </a>
-        </div>
-    </section>
-
-    <div class="empty" id="empty" hidden>
-        <strong>没有找到匹配的入口</strong>
-        换个关键词，或点「全部」重置筛选
-    </div>
-
-    <div class="footer">wanght.cc · 20 个入口 · 5 个分类</div>
+    <footer class="footer" id="footer">wanght.cc · 15 个入口 · 4 个分类</footer>
 
     <script>
         (function () {
@@ -740,7 +721,32 @@
             var groups = [].slice.call(document.querySelectorAll('.group'));
             var empty = document.getElementById('empty');
             var counter = document.getElementById('resultCount');
+            var totalCountEl = document.getElementById('totalCount');
+            var footerEl = document.getElementById('footer');
             var active = 'all';
+
+            function syncCounts() {
+                var groupTotals = {};
+                cards.forEach(function (c) {
+                    var g = c.dataset.group;
+                    groupTotals[g] = (groupTotals[g] || 0) + 1;
+                });
+
+                groups.forEach(function (g) {
+                    var badge = g.querySelector('.group-count');
+                    if (badge) badge.textContent = groupTotals[g.dataset.group] || 0;
+                });
+
+                chips.forEach(function (b) {
+                    var span = b.querySelector('span');
+                    if (!span) return;
+                    var f = b.dataset.filter;
+                    span.textContent = f === 'all' ? cards.length : (groupTotals[f] || 0);
+                });
+
+                if (totalCountEl) totalCountEl.textContent = cards.length + ' 个入口';
+                if (footerEl) footerEl.textContent = 'wanght.cc · ' + cards.length + ' 个入口 · ' + groups.length + ' 个分类';
+            }
 
             cards.forEach(function (c) {
                 c.dataset.search = (c.textContent + ' ' + c.getAttribute('href') + ' ' + (c.dataset.kw || ''))
@@ -749,11 +755,14 @@
 
             function apply() {
                 var term = q.value.trim().toLowerCase();
+                var tokens = term ? term.split(/\s+/) : [];
                 var shown = 0;
 
                 cards.forEach(function (c) {
                     var matchGroup = active === 'all' || c.dataset.group === active;
-                    var matchText = !term || c.dataset.search.indexOf(term) !== -1;
+                    var matchText = tokens.every(function (t) {
+                        return c.dataset.search.indexOf(t) !== -1;
+                    });
                     var visible = matchGroup && matchText;
                     c.hidden = !visible;
                     if (visible) shown++;
@@ -785,9 +794,16 @@
             q.addEventListener('input', apply);
 
             q.addEventListener('keydown', function (e) {
+                if (e.isComposing || e.keyCode === 229) return;
                 if (e.key === 'Enter') {
                     var first = cards.find(function (c) { return !c.hidden; });
-                    if (first) window.location.href = first.href;
+                    if (first) {
+                        if (e.metaKey || e.ctrlKey) {
+                            window.open(first.href, '_blank', 'noopener,noreferrer');
+                        } else {
+                            window.location.href = first.href;
+                        }
+                    }
                 } else if (e.key === 'Escape') {
                     q.value = '';
                     active = 'all';
@@ -798,13 +814,14 @@
 
             document.addEventListener('keydown', function (e) {
                 if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
-                var tag = document.activeElement.tagName;
+                var tag = document.activeElement && document.activeElement.tagName;
                 if (document.activeElement === q || tag === 'INPUT' || tag === 'TEXTAREA') return;
                 e.preventDefault();
                 q.focus();
                 q.select();
             });
 
+            syncCounts();
             apply();
         })();
     </script>
